@@ -1,4 +1,4 @@
-# नेपाली साहित्य स्वचालन
+# नेपाली साहित्य
 
 नेपाली साहित्य स्वचालन is a static single-page Netlify project for exploring old and modern Nepali literature. It includes searchable literary collections, timeline and comparison views, and a browser-side content generator for quotes, summaries, analyses, essays, and comparisons.
 
