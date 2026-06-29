@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>नेपाली साहित्य स्वचालन</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&display=swap');
+:root{--p:#c0392b;--a:#e67e22;--g:#f1c40f;--bd:#1a1a2e;--bc:#16213e;--bl:#0f3460;--tl:#e8e8e8;--tm:#a0a0b0;--ok:#27ae60;--g1:linear-gradient(135deg,#c0392b,#e74c3c,#e67e22)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Devanagari',sans-serif;background:var(--bd);color:var(--tl);min-height:100vh}
+.bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.bg span{position:absolute;color:rgba(255,255,255,.03);font-size:1.1rem;white-space:nowrap;animation:fl 25s linear infinite}
+@keyframes fl{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) rotate(360deg);opacity:0}}
+.hd{background:linear-gradient(135deg,rgba(192,57,43,.92),rgba(230,126,34,.85));backdrop-filter:blur(20px);padding:.7rem 1.5rem;position:sticky;top:0;z-index:1000;border-bottom:2px solid rgba(255,255,255,.1);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hc{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem}
+.lo{display:flex;align-items:center;gap:.6rem}
+.li{width:42px;height:42px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:2px solid rgba(255,255,255,.3)}
+.lo h1{font-size:1.2rem;font-weight:800;color:#fff}
+.lo p{font-size:.65rem;color:rgba(255,255,255,.8)}
+.nv{display:flex;gap:.25rem;flex-wrap:wrap}
+.nv button{padding:.45rem .9rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:25px;color:#fff;cursor:pointer;font-family:inherit;font-size:.75rem;font-weight:500;transition:.3s}
+.nv button:hover,.nv button.on{background:rgba(255,255,255,.95);color:var(--p);transform:translateY(-2px)}
+.mc{max-width:1400px;margin:0 auto;padding:1.5rem;position:relative;z-index:1}
+.sc{display:none;animation:fi .4s ease}.sc.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.hero{text-align:center;padding:2rem 1rem;background:linear-gradient(135deg,rgba(192,57,43,.12),rgba(230,126,34,.08));border-radius:20px;margin-bottom:1.5rem;border:1px solid rgba(192,57,43,.2);position:relative;overflow:hidden}
+.hero::before{content:'📜';position:absolute;font-size:6rem;opacity:.04;top:-10px;right:20px}
+.hero h2{font-size:2rem;font-weight:900;background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.6rem}
+.hero p{font-size:.95rem;color:var(--tm);max-width:650px;margin:0 auto 1.2rem;line-height:1.8}
+.sts{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.st{text-align:center}.st b{display:block;font-size:2rem;font-weight:900;color:var(--a)}.st small{font-size:.75rem;color:var(--tm)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem;margin-top:1rem}
+.cd{background:var(--bc);border-radius:14px;padding:1.3rem;border:1px solid rgba(255,255,255,.05);transition:.3s;cursor:pointer;position:relative;overflow:hidden}
+.cd::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g1);transform:scaleX(0);transition:.3s}
+.cd:hover::before{transform:scaleX(1)}
+.cd:hover{transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,.3);border-color:rgba(192,57,43,.3)}
+.er{display:inline-block;padding:.2rem .6rem;border-radius:20px;font-size:.6rem;font-weight:700;letter-spacing:1px;margin-bottom:.6rem}
+.eo{background:rgba(241,196,15,.15);color:var(--g);border:1px solid rgba(241,196,15,.3)}
+.en{background:rgba(46,204,113,.15);color:var(--ok);border:1px solid rgba(46,204,113,.3)}
+.cd h3{font-size:1.1rem;font-weight:700;margin-bottom:.15rem}
+.cd .au{font-size:.8rem;color:var(--a);margin-bottom:.6rem}
+.cd .ds{font-size:.8rem;color:var(--tm);line-height:1.6;margin-bottom:.6rem}
+.cd .qt{font-style:italic;padding:.7rem;background:rgba(255,255,255,.03);border-left:3px solid var(--p);border-radius:0 8px 8px 0;font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.7;white-space:pre-line}
+.tgs{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.6rem}
+.tg{padding:.12rem .45rem;background:rgba(255,255,255,.05);border-radius:10px;font-size:.6rem;color:var(--tm);border:1px solid rgba(255,255,255,.08)}
+.si{width:100%;padding:.8rem 1rem .8rem 2.8rem;background:var(--bc);border:2px solid rgba(255,255,255,.1);border-radius:14px;color:#fff;font-family:inherit;font-size:.9rem;transition:.3s;margin-bottom:1rem}
+.si:focus{outline:none;border-color:var(--p);box-shadow:0 0 15px rgba(192,57,43,.2)}
+.siw{position:relative}.siw::before{content:'🔍';position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-size:1rem;z-index:2}
+.fb{display:flex;gap:.3rem;margin-bottom:1rem;flex-wrap:wrap}
+.fb button{padding:.35rem .7rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:var(--tm);cursor:pointer;font-family:inherit;font-size:.7rem;transition:.3s}
+.fb button:hover,.fb button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.ap{background:var(--bc);border-radius:18px;padding:1.5rem;border:1px solid rgba(255,255,255,.05);margin-bottom:1.2rem}
+.ph{margin-bottom:1rem}.ph h3{font-size:1.2rem;font-weight:700}.ph span{color:var(--a)}
+.go{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7rem;margin:1rem 0}
+.oc{background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.08);border-radius:10px;padding:.8rem;cursor:pointer;transition:.3s;text-align:center}
+.oc:hover,.oc.sel{border-color:var(--p);background:rgba(192,57,43,.1)}
+.oc b{font-size:1.5rem;display:block;margin-bottom:.2rem}
+.oc em{font-style:normal;font-weight:700;font-size:.8rem;display:block;margin-bottom:.1rem}
+.oc small{font-size:.65rem;color:var(--tm)}
+.ct{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.btn{padding:.55rem 1rem;border:none;border-radius:10px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:.3rem}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--g1);color:#fff;box-shadow:0 4px 12px rgba(192,57,43,.3)}
+.b2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.b3{background:linear-gradient(135deg,#27ae60,#2ecc71);color:#fff}
+.b4{background:linear-gradient(135deg,#e67e22,#f39c12);color:#fff}
+.pb{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:.6rem 0;overflow:hidden}
+.pf{height:100%;background:var(--g1);border-radius:2px;width:0%;transition:width .3s}
+.ld{display:none;text-align:center;padding:1.2rem}.ld.on{display:block}
+.ld div{display:flex;justify-content:center;gap:.3rem}
+.ld span{width:9px;height:9px;background:var(--p);border-radius:50%;animation:bn 1.4s infinite ease-in-out}
+.ld span:nth-child(1){animation-delay:-.32s}.ld span:nth-child(2){animation-delay:-.16s}
+@keyframes bn{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+.oa{background:rgba(0,0,0,.3);border-radius:14px;padding:1.5rem;min-height:180px;border:1px solid rgba(255,255,255,.05);position:relative}
+.plc{text-align:center;color:var(--tm);padding:2rem}
+.plc b{font-size:2rem;display:block;margin-bottom:.5rem}
+.gc{line-height:1.9;font-size:.9rem}
+.gc h4{color:var(--a);font-size:1rem;margin:1rem 0 .3rem}
+.gc h4:first-child{margin-top:0}
+.gc p{margin-bottom:.6rem;color:rgba(255,255,255,.82)}
+.gc .vs{padding:.7rem 1rem;background:rgba(192,57,43,.1);border-radius:10px;border-left:4px solid var(--p);margin:.6rem 0;font-style:italic;white-space:pre-line;line-height:1.8}
+.cp{position:absolute;top:.6rem;right:.6rem;padding:.25rem .6rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:#fff;cursor:pointer;font-family:inherit;font-size:.65rem;transition:.3s;z-index:5}
+.cp:hover{background:var(--ok)}
+.wc{font-size:.7rem;color:var(--tm);text-align:right;margin-top:.3rem}
+.tl{position:relative;padding-left:1.8rem}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--p),var(--a),var(--ok));border-radius:3px}
+.ti{position:relative;padding:1.1rem;margin-bottom:1rem;background:var(--bc);border-radius:14px;border:1px solid rgba(255,255,255,.05);transition:.3s}
+.ti:hover{border-color:rgba(192,57,43,.3);transform:translateX(4px)}
+.ti::before{content:'';position:absolute;left:-2.15rem;top:1.4rem;width:12px;height:12px;background:var(--p);border-radius:50%;border:3px solid var(--bd)}
+.ti small{color:var(--a);font-weight:700;font-size:.7rem}
+.ti h4{font-size:.95rem;font-weight:700;margin:.15rem 0}
+.ti p{font-size:.78rem;color:var(--tm);line-height:1.5}
+.tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--bc);border-radius:14px;overflow:hidden;margin-top:1rem}
+.tb th{background:rgba(192,57,43,.2);padding:.7rem 1rem;text-align:left;font-weight:700;font-size:.8rem;border-bottom:2px solid rgba(192,57,43,.3)}
+.tb td{padding:.7rem 1rem;border-bottom:1px solid rgba(255,255,255,.05);font-size:.8rem;color:rgba(255,255,255,.78)}
+.tb tr:hover td{background:rgba(255,255,255,.03)}
+.tt{font-size:1.4rem;font-weight:800;margin-bottom:.3rem}
+.ts{color:var(--tm);margin-bottom:1rem;font-size:.85rem}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--ok);color:#fff;padding:.7rem 1rem;border-radius:10px;font-weight:600;z-index:3000;transform:translateY(100px);opacity:0;transition:.4s;font-size:.85rem}
+.toast.show{transform:translateY(0);opacity:1}
+.mo{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:2000;justify-content:center;align-items:center;padding:1.5rem}
+.mo.on{display:flex}
+.mx{background:var(--bc);border-radius:18px;padding:1.8rem;max-width:650px;width:100%;max-height:80vh;overflow-y:auto;border:1px solid rgba(255,255,255,.1);animation:mi .3s}
+@keyframes mi{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.mx button.x{float:right;background:none;border:none;color:var(--tm);font-size:1.3rem;cursor:pointer}
+.mx h3{color:var(--a);margin:.6rem 0 .4rem;font-size:1rem}
+.mx p{line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:.5rem;font-size:.88rem}
+.mx .qt{font-style:italic;padding:.7rem;background:rgba(192,57,43,.1);border-left:3px solid var(--p);border-radius:0 8px 8px 0;margin:.6rem 0;line-height:1.7;white-space:pre-line}
+@media(max-width:768px){.hc{flex-direction:column;text-align:center}.hero h2{font-size:1.5rem}.sts{gap:1rem}.cg{grid-template-columns:1fr}.mc{padding:.7rem}.nv{justify-content:center}.go{grid-template-columns:repeat(2,1fr)}}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bd)}::-webkit-scrollbar-thumb{background:var(--p);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<header class="hd"><div class="hc">
+<div class="lo"><div class="li">📚</div><div><h1>नेपाली साहित्य स्वचालन</h1><p>पुरानो र नयाँ साहित्यको डिजिटल भण्डार</p></div></div>
+<nav class="nv" id="nv">
+<button class="on" data-s="home">🏠 गृह</button>
+<button data-s="old">📜 पुरानो</button>
+<button data-s="new">📖 नयाँ</button>
+<button data-s="auto">⚡ स्वचालन</button>
+<button data-s="time">🕐 कालक्रम</button>
+<button data-s="comp">⚖️ तुलना</button>
+</nav>
+</div></header>
+<div class="mc">
+
+<div class="sc on" id="s-home">
+<div class="hero"><h2>नेपाली साहित्यको स्वचालित संसार</h2><p>भानुभक्तदेखि पारिजातसम्म, देवकोटादेखि बुद्धिसागरसम्म — नेपाली साहित्यका उत्कृष्ट रचनाहरूबाट स्वचालित सामग्री सिर्जना गर्नुहोस्।</p>
+<div class="sts"><div class="st"><b>२०+</b><small>साहित्यिक कृति</small></div><div class="st"><b>१५+</b><small>साहित्यकार</small></div><div class="st"><b>६</b><small>स्वचालन उपकरण</small></div><div class="st"><b>∞</b><small>सम्भावना</small></div></div></div>
+<h3 class="tt">🔥 आजको विशेष रचनाहरू</h3><p class="ts">हरेक पटक नयाँ रचना प्रदर्शित हुन्छ</p>
+<div class="cg" id="feat"></div>
+</div>
+
+<div class="sc" id="s-old">
+<h3 class="tt">📜 पुरानो नेपाली साहित्य</h3><p class="ts">आदिकवि भानुभक्तदेखि छायावादी युगसम्म</p>
+<div class="siw"><input class="si" id="soQ" placeholder="पुरानो साहित्य खोज्नुहोस्..." oninput="filt('old')"></div>
+<div class="fb" id="fbO"><button class="on" onclick="sg('old','all',this)">सबै</button><button onclick="sg('old','काव्य',this)">काव्य</button><button onclick="sg('old','महाकाव्य',this)">महाकाव्य</button><button onclick="sg('old','नाटक',this)">नाटक</button><button onclick="sg('old','कविता',this)">कविता</button><button onclick="sg('old','खण्डकाव्य',this)">खण्डकाव्य</button></div>
+<div class="cg" id="oC"></div>
+</div>
+
+<div class="sc" id="s-new">
+<h3 class="tt">📖 नयाँ नेपाली साहित्य</h3><p class="ts">समकालीन र आधुनिक साहित्यका चर्चित रचनाहरू</p>
+<div class="siw"><input class="si" id="snQ" placeholder="नयाँ साहित्य खोज्नुहोस्..." oninput="filt('new')"></div>
+<div class="fb" id="fbN"><button class="on" onclick="sg('new','all',this)">सबै</button><button onclick="sg('new','उपन्यास',this)">उपन्यास</button><button onclick="sg('new','कथा',this)">कथा</button></div>
+<div class="cg" id="nC"></div>
+</div>
+
+<div class="sc" id="s-auto">
+<h3 class="tt">⚡ साहित्य स्वचालन केन्द्र</h3><p class="ts">स्रोतहरूबाट स्वचालित सामग्री सिर्जना गर्नुहोस्</p>
+<div class="ap">
+<div class="ph"><h3>🎯 <span>स्वचालन प्रकार</span> छान्नुहोस्</h3></div>
+<div class="go" id="gO">
+<div class="oc sel" data-t="quote" onclick="so(this)"><b>💬</b><em>उद्धरण</em><small>प्रसिद्ध उद्धरण</small></div>
+<div class="oc" data-t="summary" onclick="so(this)"><b>📝</b><em>सारांश</em><small>कृतिको सारांश</small></div>
+<div class="oc" data-t="analysis" onclick="so(this)"><b>🔬</b><em>विश्लेषण</em><small>साहित्यिक समीक्षा</small></div>
+<div class="oc" data-t="poem" onclick="so(this)"><b>🎭</b><em>कविता मिश्रण</em><small>पुरानो-नयाँ संयोजन</small></div>
+<div class="oc" data-t="essay" onclick="so(this)"><b>📄</b><em>निबन्ध</em><small>साहित्यिक निबन्ध</small></div>
+<div class="oc" data-t="compare" onclick="so(this)"><b>⚖️</b><em>तुलना</em><small>दुई कृतिको तुलना</small></div>
+</div>
+<div class="ct">
+<button class="btn b1" onclick="gen()">⚡ सिर्जना गर्नुहोस्</button>
+<button class="btn b2" onclick="gen()">🔄 पुनः सिर्जना</button>
+<button class="btn b3" onclick="cpy()">📋 प्रतिलिपि</button>
+<button class="btn b4" onclick="dl()">💾 डाउनलोड</button>
+</div>
+<div class="pb"><div class="pf" id="pf"></div></div>
+<div class="ld" id="ld"><div><span></span><span></span><span></span></div><p style="margin-top:.6rem;color:var(--tm);font-size:.85rem">सामग्री सिर्जना हुँदैछ...</p></div>
+<div class="oa">
+<button class="cp" onclick="cpy()">📋 प्रतिलिपि</button>
+<div class="plc" id="plc"><b>✨</b><h4>सामग्री यहाँ प्रदर्शित हुनेछ</h4><p style="font-size:.85rem">विकल्प छानेर "सिर्जना गर्नुहोस्" थिच्नुहोस्</p></div>
+<div class="gc" id="gc" style="display:none"></div>
+<div class="wc" id="wc"></div>
+</div>
+</div>
+</div>
+
+<div class="sc" id="s-time">
+<h3 class="tt">🕐 नेपाली साहित्यको कालक्रम</h3><p class="ts">आदिकालदेखि वर्तमानसम्मको साहित्यिक यात्रा</p>
+<div class="tl" id="tl"></div>
+</div>
+
+<div class="sc" id="s-comp">
+<h3 class="tt">⚖️ पुरानो र नयाँ साहित्यको तुलना</h3><p class="ts">दुई युगका साहित्यिक विशेषताहरूको विस्तृत तुलना</p>
+<table class="tb"><thead><tr><th>विशेषता</th><th>📜 पुरानो</th><th>📖 नयाँ</th></tr></thead><tbody>
+<tr><td><b>कालखण्ड</b></td><td>वि.सं. १८००-२०२०</td><td>वि.सं. २०२०-वर्तमान</td></tr>
+<tr><td><b>प्रमुख विधा</b></td><td>काव्य, महाकाव्य, नाटक</td><td>उपन्यास, कथा, कविता</td></tr>
+<tr><td><b>भाषा शैली</b></td><td>संस्कृतनिष्ठ, तत्सम, अलंकारिक</td><td>सरल, बोलचाल, प्रयोगात्मक</td></tr>
+<tr><td><b>विषयवस्तु</b></td><td>धर्म, दर्शन, प्रकृति, राष्ट्रप्रेम</td><td>सामाजिक यथार्थ, मनोविज्ञान, अस्तित्ववाद</td></tr>
+<tr><td><b>प्रमुख लेखक</b></td><td>भानुभक्त, लेखनाथ, देवकोटा, सम</td><td>पारिजात, वाग्ले, बुद्धिसागर, अमर</td></tr>
+<tr><td><b>छन्द/लय</b></td><td>शास्त्रीय छन्द, शार्दूलविक्रीडित</td><td>मुक्त छन्द, गद्य कविता</td></tr>
+<tr><td><b>पाठक वर्ग</b></td><td>विद्वान्, दरबारीया</td><td>सर्वसाधारण, युवा</td></tr>
+<tr><td><b>प्रकाशन</b></td><td>हस्तलिखित, पत्रपत्रिका</td><td>पुस्तक, डिजिटल, अनलाइन</td></tr>
+<tr><td><b>दर्शन</b></td><td>आदर्शवाद, छायावाद</td><td>यथार्थवाद, अस्तित्ववाद</td></tr>
+<tr><td><b>प्रभाव</b></td><td>संस्कृत, हिन्दी साहित्य</td><td>पाश्चात्य, विश्व साहित्य</td></tr>
+</tbody></table>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="mo" id="mo" onclick="cm(event)"><div class="mx" id="mb"></div></div>
+
+<script>
+const D={
+old:[
+{t:"रामायण",a:"भानुभक्त आचार्य",g:"महाकाव्य",y:"वि.सं. १९१०",d:"नेपाली भाषामा लेखिएको पहिलो महाकाव्य। वाल्मीकि रामायणको नेपाली रूपान्तरण। यसले नेपाली भाषालाई साहित्यिक भाषाको रूपमा स्थापित गर्‍यो।",q:"घाँस दाउरा गर्छु म बेच्छु आनि धन कमाउँछु,\nत्यही धनले सजिलो गरी खान्छु भात।",tg:["महाकाव्य","आदिकवि","रामकथा","धर्म"],an:"भानुभक्तको रामायणले नेपाली भाषाको साहित्यिक यात्राको शुभारम्भ गर्‍यो। सरल भाषामा लेखिएको यस कृतिले आम जनतामाझ रामकथा पुर्‍यायो।"},
+{t:"ऋतुविचार",a:"लेखनाथ पौड्याल",g:"काव्य",y:"वि.सं. १९७३",d:"छ वटा ऋतुहरूको वर्णन गरिएको प्रकृति काव्य। प्रकृति चित्रणको उत्कृष्ट नमूना।",q:"शरद ऋतुमा आकाश निर्मल,\nचन्द्रमाको ज्योति फैलिन्छ उज्यालो।",tg:["काव्य","प्रकृति","ऋतु","छायावाद"],an:"कविशिरोमणि लेखनाथको ऋतुविचारमा प्रकृतिको सूक्ष्म अवलोकन र भाषिक सौन्दर्यको अद्भुत संयोजन पाइन्छ।"},
+{t:"मुनामदन",a:"लक्ष्मीप्रसाद देवकोटा",g:"काव्य",y:"वि.सं. १९९३",d:"नेपाली साहित्यको सबैभन्दा लोकप्रिय खण्डकाव्य। मुना र मदनको प्रेमकथा।",q:"मानिस ठूलो दिलले हुन्छ जातले हुँदैन,\nअग्लो भएर के हुन्छ रूखमा मुटु हुँदैन।",tg:["खण्डकाव्य","प्रेम","महाकवि","लोकप्रिय"],an:"महाकवि देवकोटाको मुनामदन नेपाली साहित्यको अमर कृति हो। धनभन्दा प्रेम ठूलो भन्ने सन्देश।"},
+{t:"तपस्विनी",a:"लेखनाथ पौड्याल",g:"महाकाव्य",y:"वि.सं. २००८",d:"सीताको तपस्यालाई केन्द्रमा राखेर लेखिएको महाकाव्य। नारी शक्ति र त्यागको गाथा।",q:"तपस्याको फल मीठो हुन्छ,\nधैर्यको प्रतिफल सधैं सुन्दर हुन्छ।",tg:["महाकाव्य","नारी","तपस्या","पौराणिक"],an:"तपस्विनीमा सीताको चरित्रलाई केन्द्रमा राखेर नारीको त्याग र शक्तिको उत्कृष्ट चित्रण।"},
+{t:"मुकुन्द इन्दिरा",a:"बालकृष्ण सम",g:"नाटक",y:"वि.सं. १९९२",d:"नेपाली नाटक साहित्यको प्रारम्भिक उत्कृष्ट कृति। प्रेम र सामाजिक मूल्यहरूको द्वन्द्व।",q:"प्रेमको बन्धन संसारकै बलियो बन्धन हो।",tg:["नाटक","प्रेम","सामाजिक"],an:"बालकृष्ण समलाई नेपाली नाटकका पिता मानिन्छ।"},
+{t:"सुलोचना",a:"लक्ष्मीप्रसाद देवकोटा",g:"महाकाव्य",y:"वि.सं. २००३",d:"देवकोटाको अर्को उत्कृष्ट महाकाव्य। पौराणिक कथामा आधारित।",q:"सुलोचनाको आँखामा संसारको सौन्दर्य थियो।",tg:["महाकाव्य","पौराणिक","प्रेम"],an:"सुलोचनामा पौराणिक कथावस्तुलाई आधुनिक संवेदनासँग जोडिएको छ।"},
+{t:"मसान",a:"गोपालप्रसाद रिमाल",g:"कविता",y:"वि.सं. १९९४",d:"प्रगतिवादी धाराको प्रारम्भ गर्ने कविता। सामाजिक चेतनाको जागरण।",q:"मसानमा बसेर म सोच्छु,\nयो संसारको रीत कस्तो छ।",tg:["कविता","प्रगतिवाद","सामाजिक","क्रान्ति"],an:"रिमालको मसानले नेपाली साहित्यमा नयाँ युगको सुरुवात गर्‍यो।"},
+{t:"उर्वशी",a:"सिद्धिचरण श्रेष्ठ",g:"काव्य",y:"वि.सं. २००५",d:"पौराणिक कथामा आधारित काव्य। सौन्दर्य र प्रेमको शाश्वत गाथा।",q:"उर्वशीको सौन्दर्यले स्वर्ग पनि लजाउँथ्यो।",tg:["काव्य","पौराणिक","सौन्दर्य","युगकवि"],an:"युगकवि सिद्धिचरणको उर्वशीमा पौराणिक कथा र मानवीय संवेदनाको संगम।"},
+{t:"शकुन्तला",a:"लक्ष्मीप्रसाद देवकोटा",g:"महाकाव्य",y:"वि.सं. २००२",d:"कालिदासको अभिज्ञान शाकुन्तलम्मा आधारित नेपाली महाकाव्य।",q:"शकुन्तलाको प्रेम शाश्वत थियो, अमर थियो।",tg:["महाकाव्य","पौराणिक","अनुवाद"],an:"देवकोटाले कालिदासको कृतिलाई नेपालीमा सुन्दर रूपान्तरण गरे।"},
+{t:"गौरी",a:"माधवप्रसाद घिमिरे",g:"खण्डकाव्य",y:"वि.सं. २०१०",d:"राष्ट्रकवि घिमिरेको प्रसिद्ध खण्डकाव्य। पत्नी गौरीको सम्झनामा।",q:"गौरी तिमी गयौ कहाँ,\nयो संसार सुनसान भयो।",tg:["खण्डकाव्य","विरह","राष्ट्रकवि","प्रेम"],an:"गौरी व्यक्तिगत पीडाबाट जन्मिएको सार्वभौमिक रचना हो।"}
+],
+new:[
+{t:"शिरिषको फूल",a:"पारिजात",g:"उपन्यास",y:"वि.सं. २०२२",d:"नेपाली साहित्यको पहिलो अस्तित्ववादी उपन्यास। मदन पुरस्कार विजेता।",q:"म एउटा शिरिषको फूल हुँ,\nजो हाँगामा बसेर पनि एक्लो छु।",tg:["उपन्यास","अस्तित्ववाद","मदन पुरस्कार","नारीवाद"],an:"शिरिषको फूलले नेपाली साहित्यमा अस्तित्ववादको प्रवेश गरायो।"},
+{t:"पल्पसा क्याफे",a:"नारायण वाग्ले",g:"उपन्यास",y:"वि.सं. २०६२",d:"द्वन्द्वकालीन नेपालको पृष्ठभूमिमा प्रेमकथा। सर्वाधिक बिक्री हुने उपन्यास।",q:"पल्पसा, म तिमीलाई भेट्न आउँदैछु,\nयो युद्ध सकिएपछि।",tg:["उपन्यास","द्वन्द्व","प्रेम","बेस्टसेलर"],an:"माओवादी द्वन्द्वको प्रभावलाई प्रेमकथाको माध्यमबाट प्रस्तुत।"},
+{t:"कर्नाली ब्लुज",a:"बुद्धिसागर",g:"उपन्यास",y:"वि.सं. २०६७",d:"कर्णाली क्षेत्रको गरिबी, संघर्ष र सपनाहरूको कथा।",q:"कर्णालीको पानी जस्तै बग्छ मेरो जीवन,\nकहिल्यै रोकिँदैन।",tg:["उपन्यास","कर्णाली","गरिबी","संघर्ष"],an:"कर्णालीको यथार्थलाई मार्मिक र प्रामाणिक रूपमा प्रस्तुत।"},
+{t:"सेतो धरती",a:"अमर न्यौपाने",g:"उपन्यास",y:"वि.सं. २०६९",d:"बाल विधवाको पीडादायक जीवनकथा। मदन पुरस्कार विजेता।",q:"सेतो धरतीमा रातो सपना बोकेर हिँड्छिन् उनी।",tg:["उपन्यास","सामाजिक","मदन पुरस्कार","नारी"],an:"बाल विधवा प्रथा विरुद्ध शक्तिशाली आवाज।"},
+{t:"योगमाया",a:"नीलम कार्की निहारिका",g:"उपन्यास",y:"वि.सं. २०७५",d:"ऐतिहासिक योगमाया न्यौपानेको जीवनीमा आधारित। सती प्रथा विरुद्ध।",q:"योगमायाले आगोमा हाम फालिन्,\nतर उनको आवाज अमर भयो।",tg:["उपन्यास","ऐतिहासिक","नारीवाद","सती प्रथा"],an:"वीर नारी योगमायाको संघर्षगाथा।"},
+{t:"गुलाबी उमेर",a:"अमर न्यौपाने",g:"उपन्यास",y:"वि.सं. २०७३",d:"किशोरावस्थाको प्रेम, सपना र संघर्षको कथा।",q:"गुलाबी उमेरमा सबै कुरा गुलाबी देखिन्छ,\nतर वास्तविकता फरक हुन्छ।",tg:["उपन्यास","किशोर","प्रेम","युवा"],an:"किशोरावस्थाको मनोविज्ञानको संवेदनशील चित्रण।"},
+{t:"ऐना",a:"रामलाल जोशी",g:"कथा",y:"वि.सं. २०७३",d:"समकालीन समाजको यथार्थ चित्रण। मदन पुरस्कार विजेता।",q:"ऐनामा हेर्दा आफ्नो अनुहार चिनिन्छ,\nतर मन चिनिँदैन।",tg:["कथा","सामाजिक","मदन पुरस्कार","यथार्थ"],an:"साना तर शक्तिशाली कथाहरूमा समाज समेटिएको।"},
+{t:"फिरफिरे",a:"बुद्धिसागर",g:"उपन्यास",y:"वि.सं. २०७२",d:"आधुनिक युवाको अस्तित्व खोजी। शहरी जीवनको जटिलता।",q:"फिरफिरे जस्तै घुम्छ मेरो मन,\nकतै स्थिर हुँदैन।",tg:["उपन्यास","युवा","शहरी","अस्तित्व"],an:"शहरी युवाको अस्थिरता र अर्थको खोजी।"},
+{t:"अर्धविराम",a:"नीलम कार्की निहारिका",g:"उपन्यास",y:"वि.सं. २०७०",d:"नारी मनोविज्ञान र सामाजिक बन्धनहरूको कथा।",q:"अर्धविराममा रोकिएको वाक्य जस्तै हो मेरो जीवन।",tg:["उपन्यास","नारी","मनोविज्ञान","सामाजिक"],an:"नारीको अधुरो सपनाको मार्मिक चित्रण।"},
+{t:"दामिनी भीर",a:"बुद्धिसागर",g:"उपन्यास",y:"वि.सं. २०७८",d:"पहाडी जीवनको संघर्ष र प्रकृतिसँगको मानवीय सम्बन्ध।",q:"भीरको दामिनी जस्तै चम्किलो छ जीवन,\nतर खतरनाक पनि।",tg:["उपन्यास","पहाड","प्रकृति","संघर्ष"],an:"पहाडी जीवनको कठिनाइ र सुन्दरता एकसाथ।"}
+]};
+const TL=[
+{y:"वि.सं. १८००",t:"आदिकाल",d:"भानुभक्त आचार्यले रामायण लेखेर नेपाली भाषालाई साहित्यिक भाषा बनाए।"},
+{y:"वि.सं. १९५०",t:"लेखनाथ युग",d:"कविशिरोमणि लेखनाथ पौड्यालले छायावादी धाराको विकास गरे।"},
+{y:"वि.सं. १९९०",t:"देवकोटा युग",d:"महाकवि देवकोटाले मुनामदन, सुलोचना जस्ता अमर कृति सिर्जना गरे।"},
+{y:"वि.सं. २०००",t:"प्रगतिवादी धारा",d:"रिमालको मसान कविताले प्रगतिवादी साहित्यको सुरुवात गर्‍यो।"},
+{y:"वि.सं. २०२०",t:"आधुनिक युग",d:"पारिजातको शिरिषको फूल। अस्तित्ववादको प्रवेश।"},
+{y:"वि.सं. २०४०",t:"प्रयोगवादी धारा",d:"नयाँ शैली र मुक्त छन्दको प्रभुत्व।"},
+{y:"वि.सं. २०६०",t:"समकालीन साहित्य",d:"पल्पसा क्याफे, कर्नाली ब्लुज जस्ता कृतिहरूले नयाँ पाठक सिर्जना गरे।"},
+{y:"वि.सं. २०७०+",t:"डिजिटल युग",d:"अनलाइन प्रकाशन, सामाजिक सञ्जालमा साहित्य।"}
+];
+const AW=[...D.old,...D.new];
+let gO='all',gN='all',cT='quote';
+
+document.querySelectorAll('.nv button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.nv button').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');
+document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+document.getElementById('s-'+b.dataset.s).classList.add('on');
+}));
+
+(function(){const p=["मुनामदन","रामायण","शिरिषको फूल","पल्पसा क्याफे","कर्नाली ब्लुज","गौरी","मसान","ऋतुविचार","तपस्विनी","योगमाया","सेतो धरती","ऐना","फिरफिरे","सुलोचना","उर्वशी"];const c=document.getElementById('bg');for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent=p[i%p.length];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()*25+'s';s.style.animationDuration=(20+Math.random()*15)+'s';c.appendChild(s);}})();
+
+function mk(w){const e=w.g==='उपन्यास'||w.g==='कथा'?'en':'eo';const l=e==='en'?'नयाँ':'पुरानो';
+return `<div class="cd" onclick="om('${w.t}')"><span class="er ${e}">${l}</span><h3>${w.t}</h3><div class="au">✍️ ${w.a} | ${w.y}</div><div class="ds">${w.d}</div><div class="qt">"${w.q}"</div><div class="tgs">${w.tg.map(t=>`<span class="tg">${t}</span>`).join('')}</div></div>`;}
+
+function render(){
+document.getElementById('feat').innerHTML=[...AW].sort(()=>Math.random()-.5).slice(0,3).map(mk).join('');
+filt('old');filt('new');
+document.getElementById('tl').innerHTML=TL.map(t=>`<div class="ti"><small>${t.y}</small><h4>${t.t}</h4><p>${t.d}</p></div>`).join('');
+}
+
+function filt(e){
+const q=document.getElementById(e==='old'?'soQ':'snQ').value.toLowerCase();
+const g=e==='old'?gO:gN;
+let it=D[e];
+if(g!=='all')it=it.filter(w=>w.g===g);
+if(q)it=it.filter(w=>(w.t+w.a+w.d+w.tg.join('')).toLowerCase().includes(q));
+document.getElementById(e==='old'?'oC':'nC').innerHTML=it.length?it.map(mk).join(''):'<p style="color:var(--tm);grid-column:1/-1;text-align:center;padding:2rem">कुनै नतिजा भेटिएन।</p>';
+}
+
+function sg(e,g,b){
+if(e==='old')gO=g;else gN=g;
+b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');filt(e);
+}
+
+function om(t){
+const w=AW.find(x=>x.t===t);if(!w)return;
+document.getElementById('mb').innerHTML=`<button class="x" onclick="document.getElementById('mo').classList.remove('on')">✕</button><h3>${w.t}</h3><p><b>लेखक:</b> ${w.a} | <b>विधा:</b> ${w.g} | <b>काल:</b> ${w.y}</p><p>${w.d}</p><div class="qt">"${w.q}"</div><h3>📊 साहित्यिक विश्लेषण</h3><p>${w.an}</p><div class="tgs">${w.tg.map(t=>`<span class="tg">${t}</span>`).join('')}</div>`;
+document.getElementById('mo').classList.add('on');
+}
+function cm(e){if(e.target===document.getElementById('mo'))document.getElementById('mo').classList.remove('on');}
+
+function so(el){document.querySelectorAll('.oc').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');cT=el.dataset.t;}
+function rn(a){return a[Math.floor(Math.random()*a.length)];}
+function rns(a,n){return[...a].sort(()=>Math.random()-.5).slice(0,n);}
+
+function gen(){
+const ld=document.getElementById('ld'),pf=document.getElementById('pf'),plc=document.getElementById('plc'),gc=document.getElementById('gc');
+plc.style.display='none';gc.style.display='none';gc.innerHTML='';ld.classList.add('on');pf.style.width='0%';
+let p=0;const iv=setInterval(()=>{p+=Math.random()*25;if(p>90)p=90;pf.style.width=p+'%';},200);
+setTimeout(()=>{clearInterval(iv);pf.style.width='100%';ld.classList.remove('on');gc.style.display='block';
+gc.innerHTML=gC(cT);
+document.getElementById('wc').textContent='शब्द संख्या: '+gc.innerText.split(/\s+/).filter(Boolean).length;
+},1400);
+}
+
+function gC(t){
+switch(t){
+case'quote':{const s=rns(AW,5);let h='<h4>💬 स्वचालित साहित्यिक उद्धरण संग्रह</h4><p>नेपाली साहित्यका उत्कृष्ट रचनाहरूबाट छानिएका उद्धरणहरू:</p>';s.forEach(w=>{h+=`<div class="vs"><b>"${w.q}"</b><br><small>— ${w.a}, ${w.t} (${w.y})</small></div>`;});h+='<p>यी उद्धरणहरूले नेपाली साहित्यको गहिराइ र सौन्दर्यलाई प्रतिबिम्बित गर्छन्।</p>';return h;}
+case'summary':{const w=rn(AW);return`<h4>📝 "${w.t}" — स्वचालित सारांश</h4><p><b>लेखक:</b> ${w.a} | <b>विधा:</b> ${w.g} | <b>प्रकाशन:</b> ${w.y}</p><p>${w.d}</p><h4>📖 विस्तृत सारांश</h4><p>"${w.t}" ${w.a}द्वारा रचित ${w.g} हो जुन ${w.y}मा प्रकाशित भयो। यो कृति नेपाली साहित्यको महत्त्वपूर्ण धरोहर हो।</p><p>यसमा ${w.tg.slice(0,2).join(' र ')} जस्ता विषयहरू केन्द्रमा छन्। लेखकले आफ्नो विशिष्ट शैलीमा यो रचना सिर्जना गरेका छन्।</p><div class="vs">"${w.q}"</div><p>समग्रमा, "${w.t}" नेपाली साहित्यको अपरिहार्य कृति हो।</p>`;}
+case'analysis':{const w=rn(AW);return`<h4>🔬 "${w.t}" — साहित्यिक विश्लेषण</h4><p><b>लेखक:</b> ${w.a} | <b>विधा:</b> ${w.g}</p><h4>१. परिचय</h4><p>${w.d}</p><h4>२. विषयवस्तु</h4><p>प्रमुख विषयवस्तुहरू ${w.tg.join(', ')} हुन्। ${w.a}ले यी विषयहरूलाई कलात्मक ढंगले प्रस्तुत गरेका छन्।</p><h4>३. भाषा र शैली</h4><p>${w.a}को भाषा शैली ${w.g==='महाकाव्य'||w.g==='काव्य'?'संस्कृतनिष्ठ र अलंकारिक':'सरल र प्रवाहमय'} छ।</p><h4>४. प्रमुख उद्धरण</h4><div class="vs">"${w.q}"</div><h4>५. मूल्यांकन</h4><p>${w.an}</p><p>निष्कर्षमा, "${w.t}" को साहित्यिक मूल्य अतुलनीय छ।</p>`;}
+case'poem':{const o=rns(D.old,2),n=rns(D.new,2);let h='<h4>🎭 पुरानो र नयाँ कविता मिश्रण</h4><p>दुई युगका कविताहरूको स्वचालित संयोजन:</p><h4>📜 पुरानो युग:</h4>';o.forEach(w=>{h+=`<div class="vs">"${w.q}"<br><small>— ${w.a}, ${w.t}</small></div>`;});h+='<h4>📖 नयाँ युग:</h4>';n.forEach(w=>{h+=`<div class="vs">"${w.q}"<br><small>— ${w.a}, ${w.t}</small></div>`;});h+=`<h4>🔗 संयोजन विश्लेषण</h4><p>${o[0].a}को "${o[0].t}" र ${n[0].a}को "${n[0].t}" बीच रोचक तुलना गर्न सकिन्छ। दुवै युगका कविहरूले मानवीय भावनालाई आ-आफ्नो शैलीमा अभिव्यक्त गरेका छन्।</p>`;return h;}
+case'essay':{const ts=[{t:"नेपाली साहित्यमा प्रेमको चित्रण",p:["भानुभक्तको रामायणमा राम-सीताको आदर्श प्रेम","देवकोटाको मुनामदनमा मानवीय प्रेम","पारिजातको शिरिषको फूलमा अस्तित्ववादी प्रेम","वाग्लेको पल्पसा क्याफेमा द्वन्द्वकालीन प्रेम"]},{t:"नेपाली साहित्यमा नारी चरित्र",p:["तपस्विनीमा सीताको त्याग","मुनामदनमा मुनाको धैर्य","शिरिषको फूलमा शिरिषको स्वतन्त्रता","सेतो धरतीमा बाल विधवाको पीडा"]},{t:"नेपाली साहित्यमा सामाजिक चेतना",p:["रिमालको मसान — प्रगतिवादको सुरुवात","पारिजात — अस्तित्ववाद","बुद्धिसागर — कर्णालीको यथार्थ","अमर न्यौपाने — सामाजिक कुरीति"]}];const tp=rn(ts);let h=`<h4>📄 निबन्ध: ${tp.t}</h4><p>नेपाली साहित्यको इतिहास समृद्ध र विविधतापूर्ण छ। ${tp.t} एक महत्त्वपूर्ण विषय हो।</p>`;tp.p.forEach((p,i)=>{h+=`<h4>${i+1}. ${p.split('—')[0].trim()}</h4><p>${p}</p>`;});h+=`<h4>निष्कर्ष</h4><p>${tp.t} को अध्ययनले नेपाली साहित्यको विकासक्रम बुझ्न मद्दत गर्छ। पुरानो र नयाँ दुवै युगका साहित्यकारहरूले आफ्नो समयको परिवेशलाई रचनाहरूमा समेटेका छन्।</p>`;return h;}
+case'compare':{const w1=rn(D.old),w2=rn(D.new);return`<h4>⚖️ तुलनात्मक अध्ययन</h4><p><b>"${w1.t}"</b> (${w1.a}) र <b>"${w2.t}"</b> (${w2.a}) बीचको तुलना:</p><h4>१. विषयवस्तु</h4><p>"${w1.t}" मा ${w1.tg.slice(0,2).join(' र ')} प्रमुख छन् भने "${w2.t}" मा ${w2.tg.slice(0,2).join(' र ')} केन्द्रित छन्।</p><h4>२. भाषा शैली</h4><p>${w1.a}को भाषा ${w1.g==='महाकाव्य'?'संस्कृतनिष्ठ':'भावपूर्ण'} छ भने ${w2.a}को भाषा सरल र आधुनिक छ।</p><h4>३. उद्धरण तुलना</h4><div class="vs">पुरानो: "${w1.q}"<br><small>— ${w1.a}</small></div><div class="vs">नयाँ: "${w2.q}"<br><small>— ${w2.a}</small></div><h4>४. सामाजिक सन्दर्भ</h4><p>"${w1.t}" ${w1.y}को परिवेशमा लेखिएको हो भने "${w2.t}" ${w2.y}को आधुनिक सन्दर्भमा सिर्जित हो।</p><h4>५. निष्कर्ष</h4><p>दुवै कृतिहरू नेपाली साहित्यका उत्कृष्ट नमूना हुन्। "${w1.t}" ले पुरानो साहित्यको गौरव बोकेको छ भने "${w2.t}" ले नयाँ चेतना प्रस्तुत गर्छ।</p>`;}
+default:return gC('quote');
+}}
+
+function cpy(){const el=document.getElementById('gc');if(!el.innerText.trim()){toast('⚠️ पहिले सामग्री सिर्जना गर्नुहोस्!');return;}
+navigator.clipboard.writeText(el.innerText).then(()=>toast('✅ प्रतिलिपि गरियो!')).catch(()=>{const a=document.createElement('textarea');a.value=el.innerText;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);toast('✅ प्रतिलिपि गरियो!');});}
+
+function dl(){const el=document.getElementById('gc');if(!el.innerText.trim()){toast('⚠️ पहिले सामग्री सिर्जना गर्नुहोस्!');return;}
+const b=new Blob([el.innerText],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nepali_sahitya_'+Date.now()+'.txt';a.click();toast('💾 डाउनलोड सुरु भयो!');}
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+render();
+</script>
+</body>
+</html>
